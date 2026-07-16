@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rin Tomida | TV Coordinator, Tour Guide & Translator</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for lightweight interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Montserrat', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800" x-data="{ lang: 'jp' }">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur shadow-sm px-6 py-4 flex justify-between items-center">
+        <span class="text-xl font-bold tracking-wider text-emerald-800">RIN TOMIDA</span>
+        <div class="flex items-center gap-6">
+            <!-- Language Toggle Switch -->
+            <div class="flex items-center bg-stone-100 rounded-full p-1 border border-stone-200">
+                <button @click="lang = 'jp'" :class="lang === 'jp' ? 'bg-emerald-600 text-white shadow-sm' : 'text-stone-600'" class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200">
+                    日本語 🇯🇵
+                </button>
+                <button @click="lang = 'en'" :class="lang === 'en' ? 'bg-amber-500 text-stone-900 shadow-sm' : 'text-stone-600'" class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200">
+                    English 🇯🇲
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Picture -->
+    <header class="relative bg-gradient-to-br from-emerald-900 via-emerald-800 to-amber-950 text-white py-16 md:py-24 px-6 overflow-hidden">
+        <div class="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12 relative z-10">
+            
+            <!-- Hero Text -->
+            <div class="flex-1 text-center md:text-left">
+                <!-- Dynamic Badges -->
+                <div class="flex justify-center md:justify-start gap-2 mb-6">
+                    <span class="bg-amber-400 text-stone-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+                        <span x-show="lang === 'jp'">TVコーディネーター</span>
+                        <span x-show="lang === 'en'">TV Coordinator</span>
+                    </span>
+                    <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+                        <span x-show="lang === 'jp'">IT・ビジネス通訳</span>
+                        <span x-show="lang === 'en'">IT & Business Coordinator</span>
+                    </span>
+                </div>
+
+                <!-- Dynamic Heading -->
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight leading-tight">
+                    <span x-show="lang === 'jp'">ジャマイカと日本を繋ぐ。<br>TV、観光、ITビジネスを。</span>
+                    <span x-show="lang === 'en'">Bridging Jamaica & Japan.<br>TV, Tours, IT & Business.</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-stone-200 max-w-2xl mx-auto md:mx-0 mb-10 leading-relaxed">
+                    <span x-show="lang === 'jp'">ジャマイカ在住の冨田 凛（Rin Tomida）です。現地での旅行調整、大使館公的行事の撮影・通訳、TVコーディネートの経験に加え、CS（コンピュータサイエンス）のバックグラウンドを融合。ジャマイカ現地サポートはもちろん、ジャマイカから日本へのITサービス展開・アプローチにおける技術的コーディネートやガイディングにも幅広く対応いたします。</span>
+                    <span x-show="lang === 'en'">I'm Rin Tomida. Blending proven experience in travel logistics, official embassy photography/translation, and TV media coordination with a strong Computer Science background. I provide powerful local support in Jamaica, alongside specialized technical coordination and guiding services to bring Jamaican IT and business initiatives over to Japan.</span>
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                    <a href="#services" class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold px-8 py-4 rounded-xl shadow-lg transition duration-200">
+                        <span x-show="lang === 'jp'">サービス一覧</span>
+                        <span x-show="lang === 'en'">My Services</span>
+                    </a>
+                    <a href="#contact" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-8 py-4 rounded-xl transition duration-200">
+                        <span x-show="lang === 'jp'">お問い合わせ</span>
+                        <span x-show="lang === 'en'">Get in Touch</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Image from IMG_2686.jpg -->
+            <div class="flex-shrink-0 w-full md:w-80">
+                <div class="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20">
+                    <!-- Placeholder for IMG_2686.jpg - Replace 'src' when deploying -->
+                    <img src="IMG_2686.jpg" alt="Rin Tomida in Kingston" class="absolute inset-0 w-full h-full object-cover">
+                    <!-- A stylized background element to represent Jamaica -->
+                    <div class="absolute inset-0 bg-emerald-950/20 mix-blend-multiply"></div>
+                </div>
+                <p class="text-center text-xs text-stone-400 mt-3 italic">Rin Tomida (IMG_2686.jpg)</p>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Services Grid -->
+    <section id="services" class="max-w-6xl mx-auto px-6 py-20">
+        <h2 class="text-3xl font-bold text-center mb-16 text-stone-900">
+            <span x-show="lang === 'jp'">提供できるサービス</span>
+            <span x-show="lang === 'en'">What I Can Do For You</span>
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Card 1 (TV & Media) -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-6 text-amber-700 font-bold text-xl">📺</div>
+                <h3 class="text-xl font-bold mb-3 text-stone-900">
+                    <span x-show="lang === 'jp'">TVコーディネーター</span>
+                    <span x-show="lang === 'en'">TV Coordinator</span>
+                </h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    <span x-show="lang === 'jp'">日本メディアのジャマイカ現地取材・撮影におけるロケーションハンティング、リサーチ、アポイントメント、現地アテンド、通訳をシームレスに行います。</span>
+                    <span x-show="lang === 'en'">Seamless coordination for Japanese media: on-site location hunting, research, appointment settings, local crew attend, and on-air translation in Jamaica.</span>
+                </p>
+            </div>
+
+            <!-- Card 2 (Tourism & Guiding) -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-6 text-emerald-700 font-bold text-xl">🗺️</div>
+                <h3 class="text-xl font-bold mb-3 text-stone-900">
+                    <span x-show="lang === 'jp'">現地ガイド・アテンド</span>
+                    <span x-show="lang === 'en'">Bilingual Guiding</span>
+                </h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    <span x-show="lang === 'jp'">ファルマスやキングストンなど、ジャマイカ全土の魅力を日本語でご案内。現地旅行社での調整業務経験を活かし、安全で特別な旅をサポートします。</span>
+                    <span x-show="lang === 'en'">Guiding you safely through historical Falmouth, vibrant Kingston, and stunning coastal getaways—all with native-level Japanese support and proven logistics experience.</span>
+                </p>
+            </div>
+
+            <!-- Card 3 (IT & Business Coordination - Two-way focus) -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-6 text-blue-700 font-bold text-xl">💻</div>
+                <h3 class="text-xl font-bold mb-3 text-stone-900">
+                    <span x-show="lang === 'jp'">IT・ビジネスコーディネーション</span>
+                    <span x-show="lang === 'en'">IT & Business Guiding</span>
+                </h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    <span x-show="lang === 'jp'">CS（コンピュータサイエンス）専攻の知見を活かし、技術ローカライズやITシステム、農業技術（JACRA）、ラム酒産業などの分野で、ジャマイカから日本への進出・アプローチを含む双方向の技術調整・ガイドを提供します。</span>
+                    <span x-show="lang === 'en'">Combining Computer Science expertise with professional translation. Coordinating tech localization, agricultural development (JACRA), and guiding Jamaican services, workflows, or products looking to target and expand into the Japanese market.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Bio Timeline -->
+    <section class="max-w-4xl mx-auto px-6 py-20">
+        <h2 class="text-3xl font-bold text-center mb-16 text-stone-900">
+            <span x-show="lang === 'jp'">プロフィール & 主要実績</span>
+            <span x-show="lang === 'en'">Rin's Profile & Key Experience</span>
+        </h2>
+
+        <div class="border-l-2 border-emerald-600 ml-4 md:ml-32 space-y-12">
+            
+            <!-- Timeline Item (2026 Rum Association) -->
+            <div class="relative pl-8">
+                <span class="absolute -left-[12px] top-1.5 bg-amber-500 rounded-full w-5 h-5 border-4 border-white shadow"></span>
+                <span class="text-xs font-bold text-amber-900 bg-amber-100 px-3 py-1.5 rounded-full shadow-inner">2026</span>
+                <h4 class="text-lg font-bold text-stone-900 mt-2">
+                    <span x-show="lang === 'jp'">Japanese Rum Association | コーディネーター・通訳</span>
+                    <span x-show="lang === 'en'">Japanese Rum Association | Coordinator & Translator</span>
+                </h4>
+                <p class="text-sm text-stone-600 mt-2">
+                    <span x-show="lang === 'jp'">ジャマイカのラム産業と日本のラム酒愛好家・インポーターを繋ぐ。蒸留所視察のコーディネート、技術交流の公式通訳として従事。</span>
+                    <span x-show="lang === 'en'">Bridging the Jamaican Rum Industry with Japanese connoisseurs and importers. Coordinating distillery visits and serving as the official translator for technical exchanges.</span>
+                </p>
+            </div>
+
+            <!-- Timeline Item 1 (Travel Logistics) -->
+            <div class="relative pl-8">
+                <span class="absolute -left-[9px] top-1.5 bg-emerald-600 rounded-full w-4 h-4 border-4 border-white"></span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">2020 - Present</span>
+                <h4 class="text-lg font-bold text-stone-900 mt-2">Jamaica Travel Factory | Tour Logistics & Secretary</h4>
+                <p class="text-sm text-stone-600 mt-2">
+                    <span x-show="lang === 'jp'">日本人旅行者のための旅行コーディネーション、アテンド、予約、緊急トラブル対応、カスタムトラベルガイドの設計まで幅広く対応しています。</span>
+                    <span x-show="lang === 'en'">Coordinating comprehensive travel logistics, specialized bookings, and emergency translated travel packets for Japanese travelers visiting Jamaica.</span>
+                </p>
+            </div>
+
+            <!-- Timeline Item 2 (Diplomatic Photography) -->
+            <div class="relative pl-8">
+                <span class="absolute -left-[9px] top-1.5 bg-emerald-600 rounded-full w-4 h-4 border-4 border-white"></span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">2025</span>
+                <h4 class="text-lg font-bold text-stone-900 mt-2">
+                    <span x-show="lang === 'jp'">在ジャマイカ大使館 | 天皇誕生日祝賀レセプション</span>
+                    <span x-show="lang === 'en'">Embassy of Japan in Jamaica | Emperor's Birthday Reception</span>
+                </h4>
+                <p class="text-sm text-stone-600 mt-2">
+                    <span x-show="lang === 'jp'">大使館主催の公的レセプションにおいて、フォトグラファーとして従事。二国間の重要な交流の現場を記録。</span>
+                    <span x-show="lang === 'en'">Participated as a key photographer during the high-profile diplomatic reception hosted by the Embassy, capturing critical bilateral exchanges.</span>
+                </p>
+            </div>
+
+            <!-- HIGHLIGHTED: Timeline Item (JACRA Translator) -->
+            <div class="relative pl-8 border-l-2 border-emerald-900 -ml-[2px] bg-emerald-50 rounded-r-xl p-6 py-8">
+                <span class="absolute -left-[12px] top-1.5 bg-emerald-900 rounded-full w-5 h-5 border-4 border-white shadow"></span>
+                <span class="text-xs font-bold text-white bg-emerald-900 px-3 py-1.5 rounded-full shadow-inner">2024</span>
+                <h4 class="text-xl font-extrabold text-stone-950 mt-2">
+                    <span x-show="lang === 'jp'">JACRA (ジャマイカ農業・文化団体) | 公式翻訳・通訳担当</span>
+                    <span x-show="lang === 'en'">JACRA (Agricultural Organization) | Official Translation & Interpretation</span>
+                </h4>
+                <p class="text-sm text-emerald-950 mt-3 font-semibold bg-white p-4 rounded-lg shadow-sm">
+                    <span x-show="lang === 'jp'">ジャマイカの重要な農業団体において、公式な翻訳業務および通訳を担当。日本のパートナーとの農業技術、文化交流におけるコミュニケーションを強力にサポートしました。</span>
+                    <span x-show="lang === 'en'">Assumed the critical role of official translator and interpreter for this vital Jamaican agricultural body, powerful support to communication regarding agricultural technology and cultural exchange with Japanese partners.</span>
+                </p>
+            </div>
+
+            <!-- Timeline Item 3 (Education/CS) -->
+            <div class="relative pl-8">
+                <span class="absolute -left-[9px] top-1.5 bg-emerald-600 rounded-full w-4 h-4 border-4 border-white"></span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded">Education</span>
+                <h4 class="text-lg font-bold text-stone-900 mt-2">University of Technology, Jamaica</h4>
+                <p class="text-sm text-stone-600 mt-2">
+                    <span x-show="lang === 'jp'">コンピュータサイエンス専攻。プログラミングスキルを活かした、スマートで効率的なロジスティクスとデジタルソリューションの提供も私の強みです。</span>
+                    <span x-show="lang === 'en'">BSc. in Computer Science. Blending technical efficiency with high-touch personal logistics to build streamlined, smart solutions for your projects.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Dynamic Phraseboard Section -->
+    <section class="bg-amber-50 border-t border-amber-100 py-16 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h3 class="text-2xl font-bold text-stone-950 mb-6">
+                <span x-show="lang === 'jp'">🇯🇲 パトワ語を少し学ぼう！</span>
+                <span x-show="lang === 'en'">🇯🇲 Speak Patois with Rin!</span>
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                <div class="bg-white p-4 rounded-xl border border-amber-200">
+                    <p class="font-bold text-emerald-800">Wah Gwaan?</p>
+                    <p class="text-xs text-stone-500 mt-1">
+                        <span x-show="lang === 'jp'">「元気？／最近どう？」</span>
+                        <span x-show="lang === 'en'">"What's up?"</span>
+                    </p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-amber-200">
+                    <p class="font-bold text-emerald-800">Irie</p>
+                    <p class="text-xs text-stone-500 mt-1">
+                        <span x-show="lang === 'jp'">「最高、すべて順調」</span>
+                        <span x-show="lang === 'en'">"Feeling great/everything is fine"</span>
+                    </p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-amber-200">
+                    <p class="font-bold text-emerald-800">One Love</p>
+                    <p class="text-xs text-stone-500 mt-1">
+                        <span x-show="lang === 'jp'">「平和・リスペクト」</span>
+                        <span x-show="lang === 'en'">"Peace and unity"</span>
+                    </p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-amber-200">
+                    <p class="font-bold text-emerald-800">Yaad</p>
+                    <p class="text-xs text-stone-500 mt-1">
+                        <span x-show="lang === 'jp'">「ジャマイカ、我が家」</span>
+                        <span x-show="lang === 'en'">"Home / Jamaica"</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="max-w-xl mx-auto px-6 py-20">
+        <div class="bg-white p-8 rounded-2xl shadow-md border border-stone-100 text-center">
+            <h2 class="text-2xl font-bold text-stone-900 mb-4">
+                <span x-show="lang === 'jp'">📞 お問い合わせ</span>
+                <span x-show="lang === 'en'">📞 Contact Rin</span>
+            </h2>
+            <p class="text-stone-600 text-sm mb-8 leading-relaxed">
+                <span x-show="lang === 'jp'">TV、観光、IT通訳のご依頼、またジャマイカから日本へのITサービス展開・二国間事業コーディネーションについてもお気軽にご連絡ください。</span>
+                <span x-show="lang === 'en'">Reach out for TV coordination, bilingual tour guiding, technical IT/business translation, or to discuss guiding and coordinating services from Jamaica to Japan.</span>
+            </p>
+
+            <!-- Stacked Direct Contact Information -->
+            <div class="space-y-4 max-w-xs mx-auto">
+                <!-- Phone Element -->
+                <div class="flex flex-col items-center p-5 rounded-2xl bg-stone-50 border border-stone-200">
+                    <span class="text-3xl mb-1">📞</span>
+                    <p class="text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">Phone</p>
+                    <a href="tel:+18763482185" class="text-lg font-bold text-emerald-800 hover:text-emerald-600 transition">+1 (876) 348-2185</a>
+                </div>
+
+                <!-- Email Element -->
+                <div class="flex flex-col items-center p-5 rounded-2xl bg-stone-50 border border-stone-200">
+                    <span class="text-3xl mb-1">✉️</span>
+                    <p class="text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">Email</p>
+                    <a href="mailto:rintomida123@gmail.com" class="text-lg font-bold text-emerald-800 hover:text-emerald-600 transition">rintomida123@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-10 px-6 text-center text-sm border-t border-stone-800">
+        <p>&copy; 2026 Rin Tomida. Built with ❤️ for Jamaica and Japan.</p>
+    </footer>
+
+</body>
+</html>
