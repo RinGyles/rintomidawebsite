@@ -212,44 +212,76 @@
         </div>
     </section>
 
-    <!-- Simple Dynamic Phraseboard Section -->
+<!-- Simple Dynamic Phraseboard Section with Audio -->
     <section class="bg-amber-50 border-t border-amber-100 py-16 px-6">
         <div class="max-w-4xl mx-auto text-center">
-            <h3 class="text-2xl font-bold text-stone-950 mb-6">
-                <span x-show="lang === 'jp'">🇯🇲 パトワ語を少し学ぼう！</span>
-                <span x-show="lang === 'en'">🇯🇲 Speak Patois with Rin!</span>
+            <h3 class="text-2xl font-bold text-stone-950 mb-3">
+                <span x-show="lang === 'jp'">🇯🇲 パトワ語を聴いてみよう！</span>
+                <span x-show="lang === 'en'">🇯🇲 Click to Hear Patois!</span>
             </h3>
+            <p class="text-xs text-stone-500 mb-8">
+                <span x-show="lang === 'jp'">カードをクリックすると、凛（Rin）のガイド風音声（英語発音）が流れます 🔊</span>
+                <span x-show="lang === 'en'">Click any card below to hear the phrase read aloud! 🔊</span>
+            </p>
+
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-                <div class="bg-white p-4 rounded-xl border border-amber-200">
-                    <p class="font-bold text-emerald-800">Wah Gwaan?</p>
+                <!-- Card 1 -->
+                <button onclick="speakPatois('Wah Gwaan')" class="bg-white p-4 rounded-xl border border-amber-200 hover:bg-amber-100/50 hover:scale-105 transition-all text-center focus:outline-none">
+                    <p class="font-bold text-emerald-800 text-lg flex items-center justify-center gap-1">Wah Gwaan? <span class="text-xs">🔊</span></p>
                     <p class="text-xs text-stone-500 mt-1">
                         <span x-show="lang === 'jp'">「元気？／最近どう？」</span>
                         <span x-show="lang === 'en'">"What's up?"</span>
                     </p>
-                </div>
-                <div class="bg-white p-4 rounded-xl border border-amber-200">
-                    <p class="font-bold text-emerald-800">Irie</p>
+                </button>
+
+                <!-- Card 2 -->
+                <button onclick="speakPatois('Irie')" class="bg-white p-4 rounded-xl border border-amber-200 hover:bg-amber-100/50 hover:scale-105 transition-all text-center focus:outline-none">
+                    <p class="font-bold text-emerald-800 text-lg flex items-center justify-center gap-1">Irie <span class="text-xs">🔊</span></p>
                     <p class="text-xs text-stone-500 mt-1">
                         <span x-show="lang === 'jp'">「最高、すべて順調」</span>
-                        <span x-show="lang === 'en'">"Feeling great/everything is fine"</span>
+                        <span x-show="lang === 'en'">"Feeling great"</span>
                     </p>
-                </div>
-                <div class="bg-white p-4 rounded-xl border border-amber-200">
-                    <p class="font-bold text-emerald-800">One Love</p>
+                </button>
+
+                <!-- Card 3 -->
+                <button onclick="speakPatois('One Love')" class="bg-white p-4 rounded-xl border border-amber-200 hover:bg-amber-100/50 hover:scale-105 transition-all text-center focus:outline-none">
+                    <p class="font-bold text-emerald-800 text-lg flex items-center justify-center gap-1">One Love <span class="text-xs">🔊</span></p>
                     <p class="text-xs text-stone-500 mt-1">
                         <span x-show="lang === 'jp'">「平和・リスペクト」</span>
                         <span x-show="lang === 'en'">"Peace and unity"</span>
                     </p>
-                </div>
-                <div class="bg-white p-4 rounded-xl border border-amber-200">
-                    <p class="font-bold text-emerald-800">Yaad</p>
+                </button>
+
+                <!-- Card 4 -->
+                <button onclick="speakPatois('Yaad')" class="bg-white p-4 rounded-xl border border-amber-200 hover:bg-amber-100/50 hover:scale-105 transition-all text-center focus:outline-none">
+                    <p class="font-bold text-emerald-800 text-lg flex items-center justify-center gap-1">Yaad <span class="text-xs">🔊</span></p>
                     <p class="text-xs text-stone-500 mt-1">
                         <span x-show="lang === 'jp'">「ジャマイカ、我が家」</span>
                         <span x-show="lang === 'en'">"Home / Jamaica"</span>
                     </p>
-                </div>
+                </button>
             </div>
         </div>
+
+        <!-- Inline Text-to-Speech Engine -->
+        <script>
+            function speakPatois(text) {
+                // Check browser support
+                if ('speechSynthesis' in window) {
+                    // Cancel any active speech first
+                    window.speechSynthesis.cancel();
+
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    
+                    // Set configuration
+                    utterance.lang = 'en-US'; 
+                    utterance.rate = 0.85; // Slightly slower/more rhythmic pace
+                    utterance.pitch = 1.0; 
+
+                    window.speechSynthesis.speak(utterance);
+                }
+            }
+        </script>
     </section>
 
     <!-- Contact Section -->
